@@ -4,6 +4,12 @@
     <!-- Only to download the networks. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Only apps signed with the same key can use the engine. Baduk declares it too, so that the
+         order of installation does not matter. -->
+    <permission
+        android:name="io.github.enricodelazzari.baduk.permission.ENGINE"
+        android:protectionLevel="signature" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -17,6 +23,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".EngineService"
+            android:exported="true"
+            android:permission="io.github.enricodelazzari.baduk.permission.ENGINE">
+            <intent-filter>
+                <action android:name="baduk.engine.GoEngine" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

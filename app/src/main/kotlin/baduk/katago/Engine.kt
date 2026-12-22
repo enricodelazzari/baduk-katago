@@ -40,9 +40,3 @@ class Engine(command: List<String>, folder: File) : Closeable {
         process.destroy()
     }
 }
-
-/** The command that starts KataGo with up to [threads] threads. */
-fun kataGo(program: File, network: File, config: File, folder: File, threads: Int): List<String> = listOf(
-    program.path, "gtp", "-model", network.path, "-config", config.path, "-override-config",
-    "homeDataDir=${folder.path},numSearchThreads=$threads,numEigenThreadsPerModel=$threads",
-)

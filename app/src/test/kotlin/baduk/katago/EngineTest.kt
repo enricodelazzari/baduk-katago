@@ -50,28 +50,27 @@ class EngineTest {
     }
 
     @Test
-    fun timesAGlanceThenRealThinking() = engine().use {
-        val timings = mutableListOf<Timing>()
-        benchmark(it, cores = 8, timings::add)
-        assertEquals(listOf(1 to 1, 50 to 4, 50 to 8), timings.map { timing -> timing.visits to timing.threads })
-        assertTrue(timings.all { timing -> timing.move == "D4" })
+    fun runsCommandsAtALevel() = engine().use {
+        assertEquals("D4", it.run("5k", "clear_board\nplay B Q16\ngenmove W\n"))
+        assertThrows(IllegalArgumentException::class.java) { it.run("100k", "genmove W") }
+        assertEquals("20k", LEVELS.first())
+        assertTrue(LEVELS.containsAll(listOf("1k", "1d", "9d")))
     }
 
-    /** Runs only when KATAGO (a program for this computer) and KATAGO_NETWORK are set. */
+    /** Runs only when KATAGO, a program for this computer, and the folder KATAGO_NETWORKS are set. */
     @Test
     fun playsWithTheRealKataGo() {
         val program = System.getenv("KATAGO")
-        val network = System.getenv("KATAGO_NETWORK")
-        assumeTrue(program != null && network != null)
+        val networks = System.getenv("KATAGO_NETWORKS")
+        assumeTrue(program != null && networks != null)
+        val (normal, human) = Network.entries.map { File(networks!!, it.fileName) }
         val config = File("src/main/assets/engine.cfg").absoluteFile
-        val command = kataGo(File(program!!), File(network!!), config, temporary.root, 4)
-        Engine(command, temporary.root).use {
-            assertEquals("KataGo", it.send("name"))
-            val timings = mutableListOf<Timing>()
-            benchmark(it, cores = 4, timings::add)
-            println(timings)
-            assertEquals(3, timings.size)
-            assertTrue(timings.all { timing -> timing.move.matches(Regex("[A-T][0-9]+")) })
+        Engine(kataGo(File(program!!), normal, human, config, temporary.root), temporary.root).use {
+            val position = "boardsize 9\nclear_board\nkomi 7.5\nkata-set-rules chinese\nplay B E5"
+            for (level in listOf(LEVELS.first(), "1d", LEVELS.last())) {
+                val move = it.run(level, "$position\ngenmove W")
+                assertTrue("$level: $move", move.matches(Regex("[A-J][1-9]")))
+            }
         }
     }
 }

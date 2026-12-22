@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.enricodelazzari.baduk.katago"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2"
+        versionCode = 3
+        versionName = "0.3"
         ndk.abiFilters += "arm64-v8a"
         externalNativeBuild.cmake {
             targets += "katago"
@@ -34,7 +34,10 @@ android {
     // Android only runs programs that were installed as native libraries, as separate files.
     packaging.jniLibs.useLegacyPackaging = true
 
-    buildFeatures.compose = true
+    buildFeatures {
+        aidl = true
+        compose = true
+    }
 }
 
 dependencies {

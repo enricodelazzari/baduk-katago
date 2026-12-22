@@ -1,28 +1,25 @@
 package baduk.katago
 
-import androidx.annotation.StringRes
 import java.io.File
 import java.io.IOException
 import java.net.URL
 import java.security.MessageDigest
 
-/** A network that the app can download by itself, always from KataGo's own sites. */
-enum class Network(@param:StringRes val label: Int, val url: String, val megabytes: Int, val sha256: String) {
-    /** Old and small, but already stronger than nearly every player. */
-    FAST(
-        R.string.download_fast,
+/** The networks KataGo needs, always downloaded from its own sites. */
+enum class Network(val url: String, val megabytes: Int, val sha256: String) {
+    /** Judges the position. Old and small, but still stronger than nearly every player. */
+    NORMAL(
         "https://raw.githubusercontent.com/lightvector/KataGo/v1.19.0/cpp/tests/models/" +
             "g170e-b10c128-s1141046784-d204142634.bin.gz",
         megabytes = 11,
         sha256 = "1a8e05a4ea3fca20dab79410cbb566c760767fcdd2fa0b701cfe259a84cc8b04",
     ),
 
-    /** Modern and much stronger, but slower. */
-    STRONG(
-        R.string.download_strong,
-        "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf2-b10c384-s2941M-d5872M.bin.gz",
-        megabytes = 38,
-        sha256 = "8015d49bdf45854c94e5f9e22b2b70e8738d3e56a6edca730e5b82509998a5b5",
+    /** Plays like people of any level. */
+    HUMAN(
+        "https://github.com/lightvector/KataGo/releases/download/v1.15.0/b18c384nbt-humanv0.bin.gz",
+        megabytes = 99,
+        sha256 = "637746e44f0efe00ad1245a50aa9bbf0716efe364c43965ead97bd6835d84ab5",
     );
 
     val fileName = url.substringAfterLast('/')

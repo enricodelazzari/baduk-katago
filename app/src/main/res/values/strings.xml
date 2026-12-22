@@ -1,15 +1,10 @@
 <resources>
     <string name="app_name" translatable="false">Baduk KataGo</string>
-    <string name="no_network">KataGo needs a neural network</string>
-    <string name="download_fast">Download the fast network (%1$d MB)</string>
-    <string name="download_strong">Download the strong network (%1$d MB)</string>
+    <string name="missing">KataGo needs its neural networks to play.</string>
+    <string name="download">Download (%1$d MB)</string>
     <string name="downloading">Downloading… %1$d%%</string>
-    <string name="choose_network">Choose a file</string>
-    <string name="measure">Time a move</string>
-    <string name="copying">Copying the network…</string>
-    <string name="starting">Starting KataGo…</string>
-    <string name="thinking">Thinking…</string>
-    <string name="wrong_file">This is not a .bin.gz network</string>
-    <string name="started">Start: %1$.1f s</string>
-    <string name="move">%1$d visits, %2$d threads: %3$.1f s (%4$s)</string>
+    <string name="ready">KataGo is ready. Open Baduk and tap “Play the AI”.</string>
+    <string name="test">Try it</string>
+    <string name="testing">Thinking…</string>
+    <string name="tested">First move, with the start: %1$.1f s\nSecond move: %2$.1f s</string>
 </resources>
