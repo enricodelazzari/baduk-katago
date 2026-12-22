@@ -17,7 +17,7 @@ class LanguagesTest {
     fun everyLanguageIsComplete() {
         val english = texts(File("src/main/res/values"))
         val folders = File("src/main/res").listFiles { file -> File(file, "strings.xml").exists() && file.name != "values" }!!
-        assertEquals(setOf("de", "es", "fr", "it", "ja", "zh"), folders.map { it.name.removePrefix("values-") }.toSet())
+        assertEquals(setOf("de", "es", "fr", "it", "ja", "ko", "zh"), folders.map { it.name.removePrefix("values-") }.toSet())
         for (folder in folders) {
             val translated = texts(folder)
             assertEquals(folder.name, english.keys, translated.keys)

@@ -87,4 +87,12 @@ class ScreenTest {
         rule.onNodeWithText("Download", substring = true).assertDoesNotExist()
         screenshot("complete-dark-german")
     }
+
+    @Test
+    @Config(qualifiers = "ko-w411dp-h891dp-xhdpi")
+    fun speaksKorean() {
+        launch(Network.NORMAL, Network.HUMAN)
+        rule.onNodeWithText("시험해 보기").assertIsDisplayed()
+        screenshot("ready-korean")
+    }
 }

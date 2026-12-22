@@ -70,7 +70,11 @@ private val Dark = darkColorScheme(
     onError = BlackStone,
 )
 
-/** Only has the Latin characters: Android writes the others, such as the Japanese ones, with its own font. */
+/**
+ * Only has the Latin characters: Android writes the others, such as the Japanese ones, with its own
+ * font. Its ascent and descent were changed to 1000 and -300, to put the capitals in the middle of
+ * the line: the original ones leave the text too low in the buttons.
+ */
 private val ZenKaku = FontFamily(
     Font(R.font.zen_kaku_medium, FontWeight.Medium),
     Font(R.font.zen_kaku_bold, FontWeight.Bold),

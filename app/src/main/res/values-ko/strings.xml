@@ -1,0 +1,15 @@
+<resources>
+    <string name="missing">KataGo로 대국하려면 신경망이 필요합니다.</string>
+    <string name="download">다운로드 (%1$d MB)</string>
+    <string name="downloading">다운로드 중… %1$d%%</string>
+    <string name="ready">KataGo가 준비되었습니다. Baduk을 열고 “AI와 대국”을 누르세요.</string>
+    <string name="test">시험해 보기</string>
+    <string name="testing">생각 중…</string>
+    <string name="tested">첫 수(시작 시간 포함): %1$.1f초\n둘째 수: %2$.1f초</string>
+    <string name="download_failed">다운로드하지 못했습니다</string>
+    <string name="test_failed">KataGo가 작동하지 않습니다</string>
+    <string name="licenses">라이선스</string>
+    <string name="strong_missing">선택 사항: 끝난 대국을 깊이 분석하기 위한 훨씬 강한 신경망입니다. 시간이 오래 걸립니다.</string>
+    <string name="strong_ready">깊은 분석용 신경망이 준비되었습니다.</string>
+    <string name="back">뒤로</string>
+</resources>
