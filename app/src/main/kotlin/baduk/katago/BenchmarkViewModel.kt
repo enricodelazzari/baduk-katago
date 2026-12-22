@@ -5,6 +5,7 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -23,7 +24,12 @@ class BenchmarkViewModel(private val app: Application) : AndroidViewModel(app) {
     private val folder = app.filesDir
     private val networks = File(folder, "networks").apply { mkdirs() }
 
-    var network by mutableStateOf(networks.listFiles()?.firstOrNull { it.name.endsWith(SUFFIX) })
+    /** The networks on the phone, the last added first. */
+    var available by mutableStateOf(findNetworks())
+        private set
+    var network by mutableStateOf(available.firstOrNull())
+        private set
+    var progress by mutableIntStateOf(0)
         private set
 
     /** What is going on, or null when idle. */
@@ -39,19 +45,37 @@ class BenchmarkViewModel(private val app: Application) : AndroidViewModel(app) {
     @Volatile
     private var engine: Engine? = null
 
+    fun select(file: File) {
+        network = file
+    }
+
+    fun download(wanted: Network) = run(R.string.downloading) {
+        progress = 0
+        val file = File(networks, wanted.fileName)
+        withContext(Dispatchers.IO) { download(wanted.url, wanted.sha256, file) { progress = it } }
+        added(file)
+    }
+
+    private fun added(file: File) {
+        available = findNetworks()
+        network = file
+    }
+
+    private fun findNetworks(): List<File> =
+        networks.listFiles().orEmpty().filter { it.name.endsWith(SUFFIX) }.sortedByDescending(File::lastModified)
+
     fun choose(uri: Uri) = run(R.string.copying) {
         val name = displayName(uri)
         // KataGo tells the format from the end of the name.
         if (name == null || !name.endsWith(SUFFIX)) throw IOException(app.getString(R.string.wrong_file))
+        val file = File(networks, File(name).name)
         withContext(Dispatchers.IO) {
             val copy = File(networks, "copy")
             val source = app.contentResolver.openInputStream(uri) ?: throw IOException(name)
             source.use { input -> copy.outputStream().use(input::copyTo) }
-            networks.listFiles()?.filter { it != copy }?.forEach(File::delete)
-            val file = File(networks, File(name).name)
             if (!copy.renameTo(file)) throw IOException(name)
-            network = file
         }
+        added(file)
     }
 
     fun measure() = run(R.string.starting) {

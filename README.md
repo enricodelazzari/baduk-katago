@@ -8,15 +8,17 @@ It will become the plugin that lets [Baduk](https://github.com/enricodelazzari/b
 against KataGo.
 
 This repository contains no KataGo files. The build downloads the official sources, checks them
-and compiles them for the phone; the neural network is chosen by the user.
+and compiles them for the phone, and the app downloads the neural networks from KataGo's own sites:
+
+- **Fast**, `b10c128`: small and old, from the KataGo repository.
+- **Strong**, `tf2-b10c384`: modern and slower, from katagotraining.org.
 
 ## Trying it
 
 1. Install the APK. It needs Android 8 or later and a 64-bit ARM processor, like nearly all phones.
-2. Download a network on the phone, in the `.bin.gz` format. The strongest are on
-   [katagotraining.org](https://katagotraining.org/networks/): the ones called `b18c384nbt` are the
-   best for weak devices.
-3. Tap "Choose network", then "Time a move".
+2. Tap one of the "Download" buttons. "Choose a file" takes any other `.bin.gz` network, for
+   example from [katagotraining.org](https://katagotraining.org/networks/).
+3. Tap "Time a move".
 
 The app times one move with a single visit, which is KataGo's first instinct, and then with 50
 visits, using half of the processor's cores and all of them.
@@ -46,8 +48,10 @@ is skipped without them:
 KATAGO=/path/to/katago KATAGO_NETWORK=/path/to/network.bin.gz ./gradlew :app:testDebugUnitTest
 ```
 
+With `DOWNLOAD_NETWORKS=1` the tests also download the networks and check them.
+
 ## License
 
 [MIT](LICENSE). KataGo and the libraries it uses have
 [their own licenses](https://github.com/lightvector/KataGo/blob/master/LICENSE), and so do the
-networks.
+[networks](https://katagotraining.org/network_license/).

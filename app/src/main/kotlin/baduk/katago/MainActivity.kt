@@ -11,21 +11,26 @@ import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import kotlin.time.DurationUnit
 
@@ -58,7 +63,15 @@ private fun BenchmarkScreen(model: BenchmarkViewModel) {
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
-        Text(model.network?.name ?: stringResource(R.string.no_network))
+        if (model.available.isEmpty()) Text(stringResource(R.string.no_network))
+        for (file in model.available) {
+            NetworkRow(file.name, selected = file == model.network, enabled = idle) { model.select(file) }
+        }
+        for (network in Network.entries.filter { model.available.none { file -> file.name == it.fileName } }) {
+            OutlinedButton(onClick = { model.download(network) }, enabled = idle) {
+                Text(stringResource(network.label, network.megabytes))
+            }
+        }
         OutlinedButton({ picker.launch(arrayOf("*/*")) }, enabled = idle) {
             Text(stringResource(R.string.choose_network))
         }
@@ -69,7 +82,20 @@ private fun BenchmarkScreen(model: BenchmarkViewModel) {
         for ((visits, threads, move, duration) in model.timings) {
             Text(stringResource(R.string.move, visits, threads, duration.toDouble(DurationUnit.SECONDS), move))
         }
-        model.activity?.let { Text(stringResource(it)) }
+        // Only the download uses the percentage.
+        model.activity?.let { Text(stringResource(it, model.progress)) }
         model.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+    }
+}
+
+@Composable
+private fun NetworkRow(name: String, selected: Boolean, enabled: Boolean, onSelect: () -> Unit) {
+    Row(
+        Modifier.selectable(selected, enabled = enabled, role = Role.RadioButton, onClick = onSelect).padding(vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected, onClick = null, enabled = enabled)
+        Text(name)
     }
 }

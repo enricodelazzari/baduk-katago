@@ -1,7 +1,10 @@
 <resources>
     <string name="app_name" translatable="false">Baduk KataGo</string>
-    <string name="no_network">Choose a KataGo network (.bin.gz)</string>
-    <string name="choose_network">Choose network</string>
+    <string name="no_network">KataGo needs a neural network</string>
+    <string name="download_fast">Download the fast network (%1$d MB)</string>
+    <string name="download_strong">Download the strong network (%1$d MB)</string>
+    <string name="downloading">Downloading… %1$d%%</string>
+    <string name="choose_network">Choose a file</string>
     <string name="measure">Time a move</string>
     <string name="copying">Copying the network…</string>
     <string name="starting">Starting KataGo…</string>
