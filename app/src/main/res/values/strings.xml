@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name" translatable="false">Baduk KataGo</string>
+    <string name="no_network">Choose a KataGo network (.bin.gz)</string>
+    <string name="choose_network">Choose network</string>
+    <string name="measure">Time a move</string>
+    <string name="copying">Copying the network…</string>
+    <string name="starting">Starting KataGo…</string>
+    <string name="thinking">Thinking…</string>
+    <string name="wrong_file">This is not a .bin.gz network</string>
+    <string name="started">Start: %1$.1f s</string>
+    <string name="move">%1$d visits, %2$d threads: %3$.1f s (%4$s)</string>
+</resources>

@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.BadukKataGo" parent="android:Theme.Material.NoActionBar" />
+</resources>
