@@ -44,17 +44,35 @@ private const val STRONGEST = "KataGo"
 /** From 20 kyu to 9 dan, the ranks that the human network knows. */
 val LEVELS: List<String> = (20 downTo 1).map { "${it}k" } + (1..9).map { "${it}d" } + STRONGEST
 
+/** How KataGo searches: when it imitates people the search only judges, so it is kept simple. */
+private fun search(visits: Int, threads: Int, isRefined: Boolean) = mapOf(
+    "maxVisits" to "$visits",
+    "numSearchThreads" to "$threads",
+    "useNoisePruning" to "$isRefined",
+    "useUncertainty" to "$isRefined",
+    "useLcbForSelection" to "$isRefined",
+    "subtreeValueBiasFactor" to if (isRefined) "0.45" else "0",
+)
+
 /** Sets the [level], sends the [commands], one per line, and returns the last answer. */
 fun Engine.run(level: String, commands: String): String {
     require(level in LEVELS) { "Unknown level: $level" }
     val strongest = level == STRONGEST
-    val settings = mapOf(
+    val settings = search(visits = 40, threads = 2, isRefined = false) + mapOf(
         "humanSLProfile" to if (strongest) "rank_9d" else "rank_$level",
         "humanSLChosenMoveProp" to if (strongest) "0" else "1",
         // People do not always play their best move; KataGo nearly does.
         "chosenMoveTemperatureEarly" to if (strongest) "0.2" else "0.85",
         "chosenMoveTemperature" to if (strongest) "0.1" else "0.70",
     )
-    for ((name, value) in settings) send("kata-set-param $name $value")
+    return send(settings, commands)
+}
+
+/** Like [run], for the analysis: without the human network, which would only slow it down. */
+fun Engine.analyze(commands: String): String =
+    send(search(visits = 50, threads = 4, isRefined = true) + ("humanSLProfile" to ""), commands)
+
+private fun Engine.send(settings: Map<String, String>, commands: String): String {
+    for ((name, value) in settings) send("kata-set-param $name $value".trim())
     return commands.lines().filter { it.isNotBlank() }.map(::send).last()
 }

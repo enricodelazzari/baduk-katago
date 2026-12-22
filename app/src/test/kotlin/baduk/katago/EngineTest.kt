@@ -70,6 +70,9 @@ class EngineTest {
             for (level in listOf(LEVELS.first(), "1d", LEVELS.last())) {
                 val move = it.run(level, "$position\ngenmove W")
                 assertTrue("$level: $move", move.matches(Regex("[A-J][1-9]")))
+                // The analysis changes the settings, and every move must set them again.
+                val analysis = it.analyze("$position\nkata-search_analyze W 100000 maxmoves 1 rootInfo true")
+                assertTrue(analysis, analysis.startsWith("info move ") && "rootInfo visits 5" in analysis)
             }
         }
     }

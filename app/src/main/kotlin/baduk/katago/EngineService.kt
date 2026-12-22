@@ -23,13 +23,17 @@ class EngineService : Service() {
 
         override fun isReady(): Boolean = installation.missing().isEmpty()
 
+        override fun run(level: String, commands: String): String = use { it.run(level, commands) }
+
+        override fun analyze(commands: String): String = use { it.analyze(commands) }
+
         // Calls arrive on several threads, but the engine takes one command at a time.
         @Synchronized
-        override fun run(level: String, commands: String): String = try {
+        private fun use(action: (Engine) -> String): String = try {
             val engine = engine ?: installation.start().also { engine = it }
             // Baduk may have left while the engine was starting.
             if (isDestroyed) throw IOException("The service has stopped")
-            engine.run(level, commands)
+            action(engine)
         } catch (e: IOException) {
             engine?.close()
             engine = null

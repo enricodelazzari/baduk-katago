@@ -19,4 +19,11 @@ interface GoEngine {
      * IllegalStateException if the engine fails; the next call starts it again.
      */
     String run(String level, String commands);
+
+    /**
+     * Like run, but at full strength, to review a game. The last command is kata-search_analyze,
+     * a KataGo extension whose answer gives the values for Black. Added later: older engines do
+     * not have it, so it must stay after the other methods.
+     */
+    String analyze(String commands);
 }

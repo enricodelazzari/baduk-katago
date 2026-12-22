@@ -5,7 +5,7 @@
 
 The plugin that lets [Baduk](https://github.com/enricodelazzari/baduk-client) play against
 [KataGo](https://github.com/lightvector/KataGo), on the phone and without a connection. It imitates
-people of any level, from 20 kyu to 9 dan, or plays at its best.
+people of any level, from 20 kyu to 9 dan, or plays at its best. It also reviews finished games.
 
 This repository contains no KataGo files. The build downloads the official sources, checks them
 and compiles them for the phone, and the app downloads the neural networks from KataGo's own sites.
@@ -15,7 +15,7 @@ and compiles them for the phone, and the app downloads the neural networks from 
 1. Install the APK. It needs Android 8 or later and a 64-bit ARM processor, like nearly all phones.
    It must be signed with the same key as Baduk.
 2. Open it and tap "Download": the networks take 110 MB.
-3. In Baduk, tap "Play the AI".
+3. In Baduk, tap "Play the AI", or "Analysis" in a finished game.
 
 ## Structure
 
