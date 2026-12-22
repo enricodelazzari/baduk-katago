@@ -9,4 +9,6 @@
     <string name="download_failed">ダウンロードに失敗しました</string>
     <string name="test_failed">KataGoが動作していません</string>
     <string name="licenses">ライセンス</string>
+    <string name="strong_missing">任意：終局した対局を詳しく検討するための、はるかに強いネットワークです。時間がかかります。</string>
+    <string name="strong_ready">詳しい検討用のネットワークの準備ができました。</string>
 </resources>

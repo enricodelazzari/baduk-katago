@@ -10,8 +10,10 @@ class Installation(private val context: Context) {
     private val folder = context.filesDir
     private val networks = File(folder, "networks")
 
-    /** The networks still to be downloaded. */
-    fun missing(): List<Network> = Network.entries.filterNot { file(it).exists() }
+    /** The networks still to be downloaded before KataGo can play. */
+    fun missing(): List<Network> = Network.entries.filterNot { it.isOptional || has(it) }
+
+    fun has(network: Network): Boolean = file(network).exists()
 
     fun file(network: Network) = File(networks, network.fileName)
 
@@ -22,20 +24,36 @@ class Installation(private val context: Context) {
         networks.listFiles().orEmpty().filter { it.name !in wanted }.forEach(File::delete)
     }
 
-    fun start(): Engine {
-        if (missing().isNotEmpty()) throw IOException("The networks are missing")
+    /** Starts KataGo to play or, if [isDeep], for the deep analysis. */
+    fun start(isDeep: Boolean = false): Engine {
+        val network = if (isDeep) Network.STRONG else Network.NORMAL
+        val human = if (isDeep) null else Network.HUMAN
+        if (!has(network) || human != null && !has(human)) throw IOException("The networks are missing")
         val config = File(folder, "engine.cfg")
         context.assets.open("engine.cfg").use { input -> config.outputStream().use(input::copyTo) }
         // Android only runs programs installed with the app: see app/build.gradle.kts.
         val program = File(context.applicationInfo.nativeLibraryDir, "libkatago.so")
-        return Engine(kataGo(program, file(Network.NORMAL), file(Network.HUMAN), config, folder), folder)
+        return Engine(kataGo(program, file(network), human?.let(::file), config, folder), folder)
     }
 }
 
-/** The command that starts KataGo. */
-fun kataGo(program: File, normal: File, human: File, config: File, folder: File): List<String> = listOf(
-    program.path, "gtp", "-model", normal.path, "-human-model", human.path,
-    "-config", config.path, "-override-config", "homeDataDir=${folder.path}",
+/** The command that starts KataGo; without the [human] network it can only analyze. */
+fun kataGo(program: File, network: File, human: File?, config: File, folder: File): List<String> = buildList {
+    add(program.path)
+    add("gtp")
+    addAll(listOf("-model", network.path))
+    if (human != null) addAll(listOf("-human-model", human.path))
+    addAll(listOf("-config", config.path))
+    val settings = listOf("homeDataDir=${folder.path}") + if (human == null) emptyList() else HUMAN_SETTINGS
+    addAll(listOf("-override-config", settings.joinToString(",")))
+}
+
+/** Not in engine.cfg, because KataGo refuses them without the human network. */
+private val HUMAN_SETTINGS = listOf(
+    "humanSLProfile=rank_10k",
+    "humanSLChosenMoveProp=1.0",
+    "humanSLChosenMoveIgnorePass=true",
+    "humanSLChosenMovePiklLambda=100000000",
 )
 
 /** KataGo's own play, without imitating people: far stronger than all the other levels. */

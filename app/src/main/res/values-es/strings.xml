@@ -9,4 +9,6 @@
     <string name="download_failed">Error en la descarga</string>
     <string name="test_failed">KataGo no funciona</string>
     <string name="licenses">Licencias</string>
+    <string name="strong_missing">Opcional: una red mucho más fuerte, para el análisis profundo de partidas terminadas. Es lenta.</string>
+    <string name="strong_ready">La red para el análisis profundo está lista.</string>
 </resources>

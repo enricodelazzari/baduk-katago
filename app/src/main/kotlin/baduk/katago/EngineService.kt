@@ -14,6 +14,9 @@ class EngineService : Service() {
     @Volatile
     private var engine: Engine? = null
 
+    /** Which network the engine started with: there is memory for one engine only. */
+    private var isDeep = false
+
     @Volatile
     private var isDestroyed = false
 
@@ -23,14 +26,23 @@ class EngineService : Service() {
 
         override fun isReady(): Boolean = installation.missing().isEmpty()
 
-        override fun run(level: String, commands: String): String = use { it.run(level, commands) }
+        override fun run(level: String, commands: String): String = use(isDeep = false) { it.run(level, commands) }
 
-        override fun analyze(commands: String): String = use { it.analyze(commands) }
+        override fun analyze(commands: String): String = use(isDeep = false) { it.analyze(commands) }
+
+        override fun canAnalyzeDeeply(): Boolean = installation.has(Network.STRONG)
+
+        override fun analyzeDeeply(commands: String): String = use(isDeep = true) { it.analyze(commands) }
 
         // Calls arrive on several threads, but the engine takes one command at a time.
         @Synchronized
-        private fun use(action: (Engine) -> String): String = try {
-            val engine = engine ?: installation.start().also { engine = it }
+        private fun use(isDeep: Boolean, action: (Engine) -> String): String = try {
+            if (isDeep != this@EngineService.isDeep) {
+                engine?.close()
+                engine = null
+                this@EngineService.isDeep = isDeep
+            }
+            val engine = engine ?: installation.start(isDeep).also { engine = it }
             // Baduk may have left while the engine was starting.
             if (isDestroyed) throw IOException("The service has stopped")
             action(engine)

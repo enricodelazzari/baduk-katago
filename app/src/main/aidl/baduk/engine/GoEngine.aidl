@@ -26,4 +26,10 @@ interface GoEngine {
      * not have it, so it must stay after the other methods.
      */
     String analyze(String commands);
+
+    /** Whether analyzeDeeply can be used: its network is an optional download. */
+    boolean canAnalyzeDeeply();
+
+    /** Like analyze, but with a stronger and much slower network. */
+    String analyzeDeeply(String commands);
 }

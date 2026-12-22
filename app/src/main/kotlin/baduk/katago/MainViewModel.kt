@@ -26,6 +26,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var missing by mutableStateOf(installation.missing())
         private set
 
+    /** Whether the network for the deep analysis is there too. */
+    var hasStrong by mutableStateOf(installation.has(Network.STRONG))
+        private set
+
     /** The percentage of the download, or null when there is none. */
     var progress by mutableStateOf<Int?>(null)
         private set
@@ -38,7 +42,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var error by mutableStateOf<Failure?>(null)
         private set
 
-    fun download() {
+    fun download() = download(missing)
+
+    fun downloadStrong() = download(listOf(Network.STRONG))
+
+    private fun download(networks: List<Network>) {
         if (progress != null) return
         progress = 0
         error = null
@@ -46,9 +54,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 withContext(Dispatchers.IO) {
                     installation.prepareFolder()
-                    val total = missing.sumOf { it.megabytes }
+                    val total = networks.sumOf { it.megabytes }
                     var done = 0
-                    for (network in missing) {
+                    for (network in networks) {
                         download(network.url, network.sha256, installation.file(network)) {
                             progress = (done * 100 + network.megabytes * it) / total
                         }
@@ -59,6 +67,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 error = Failure(R.string.download_failed, e.message)
             } finally {
                 missing = installation.missing()
+                hasStrong = installation.has(Network.STRONG)
                 progress = null
             }
         }

@@ -63,7 +63,7 @@ class EngineTest {
         val program = System.getenv("KATAGO")
         val networks = System.getenv("KATAGO_NETWORKS")
         assumeTrue(program != null && networks != null)
-        val (normal, human) = Network.entries.map { File(networks!!, it.fileName) }
+        val (normal, human, strong) = Network.entries.map { File(networks!!, it.fileName) }
         val config = File("src/main/assets/engine.cfg").absoluteFile
         Engine(kataGo(File(program!!), normal, human, config, temporary.root), temporary.root).use {
             val position = "boardsize 9\nclear_board\nkomi 7.5\nkata-set-rules chinese\nplay B E5"
@@ -77,6 +77,11 @@ class EngineTest {
                 val longer = it.analyze("kata-set-param maxVisits 150\n$position\nkata-search_analyze W 100000 maxmoves 1 rootInfo true")
                 assertTrue(longer, "rootInfo visits 15" in longer)
             }
+        }
+        // The deep analysis works without the human network.
+        Engine(kataGo(File(program), strong, null, config, temporary.root), temporary.root).use {
+            val analysis = it.analyze("kata-set-param maxVisits 5\nboardsize 9\nclear_board\nkata-search_analyze B 100000 maxmoves 1 rootInfo true")
+            assertTrue(analysis, analysis.startsWith("info move ") && "rootInfo visits" in analysis)
         }
     }
 }

@@ -73,7 +73,7 @@ personal repository, the license you receive to my code is from me, and not from
 present or past (including Facebook, during part of 2020-2023).
 
 ========================================
-KataGo neural networks (b18c384nbt-humanv0)
+KataGo neural networks (b18c384nbt-humanv0 and kata1-tf2-b10c384)
 https://katagotraining.org/network_license/
 The b10c128 network, from the older g170 run, is in the public domain (CC0).
 ========================================

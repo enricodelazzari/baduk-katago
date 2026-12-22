@@ -14,7 +14,8 @@ and compiles them for the phone, and the app downloads the neural networks from 
 
 1. Install the APK. It needs Android 8 or later and a 64-bit ARM processor, like nearly all phones.
    It must be signed with the same key as Baduk.
-2. Open it and tap "Download": the networks take 110 MB.
+2. Open it and tap "Download": the networks take 110 MB. A third one, of 38 MB, is optional: it is
+   much stronger but slow, and only serves the deep analysis of finished games.
 3. In Baduk, tap "Play the AI", or "Analysis" in a finished game.
 
 ## Structure

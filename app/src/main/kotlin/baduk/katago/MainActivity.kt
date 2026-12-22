@@ -79,6 +79,14 @@ private fun MainScreen(model: MainViewModel, onLicenses: () -> Unit) {
         } else {
             Text(stringResource(R.string.ready))
             OutlinedButton(model::test, enabled = !model.isTesting) { Text(stringResource(R.string.test)) }
+            if (model.hasStrong) {
+                Text(stringResource(R.string.strong_ready))
+            } else {
+                Text(stringResource(R.string.strong_missing))
+                OutlinedButton(model::downloadStrong) {
+                    Text(stringResource(R.string.download, Network.STRONG.megabytes))
+                }
+            }
         }
         if (model.isTesting) Text(stringResource(R.string.testing))
         model.times?.let { (first, second) ->

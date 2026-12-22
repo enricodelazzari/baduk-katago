@@ -9,4 +9,6 @@
     <string name="download_failed">Download non riuscito</string>
     <string name="test_failed">KataGo non funziona</string>
     <string name="licenses">Licenze</string>
+    <string name="strong_missing">Facoltativa: una rete molto più forte, per l\'analisi approfondita delle partite finite. È lenta.</string>
+    <string name="strong_ready">La rete per l\'analisi approfondita è pronta.</string>
 </resources>
