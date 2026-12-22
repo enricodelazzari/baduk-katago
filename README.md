@@ -45,8 +45,20 @@ KATAGO=/path/to/katago KATAGO_NETWORKS=/path/to/folder ./gradlew :app:testDebugU
 
 With `DOWNLOAD_NETWORKS=1` the tests also download the networks and check them.
 
+## Releasing
+
+Every push is tested and built by GitHub Actions. A tag such as `v0.5.0`, pushed or created from the
+GitHub website under Releases > Draft a new release, is also published as a GitHub release, and
+Baduk offers it to its users.
+
+The repository needs the same secrets as
+[Baduk](https://github.com/enricodelazzari/baduk-client#releasing), with the same key: Baduk ignores
+engines signed by others. Without the secrets the APK is marked `-test`, and Baduk does not offer it.
+
+## Privacy
+
+The app collects nothing. It only connects to KataGo's sites, to download the networks when asked.
+
 ## License
 
-[MIT](LICENSE). KataGo and the libraries it uses have
-[their own licenses](https://github.com/lightvector/KataGo/blob/master/LICENSE), and so do the
-[networks](https://katagotraining.org/network_license/).
+[MIT](LICENSE). KataGo, its networks and the libraries have their own licenses, listed in the app.

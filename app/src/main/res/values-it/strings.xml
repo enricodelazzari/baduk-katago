@@ -8,4 +8,5 @@
     <string name="tested">Prima mossa, avvio compreso: %1$.1f s\nSeconda mossa: %2$.1f s</string>
     <string name="download_failed">Download non riuscito</string>
     <string name="test_failed">KataGo non funziona</string>
+    <string name="licenses">Licenze</string>
 </resources>

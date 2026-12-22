@@ -3,6 +3,12 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+// The release workflow sets these; see README.md.
+val releaseVersion: String? = providers.environmentVariable("RELEASE_VERSION").orNull?.ifEmpty { null }
+val releaseCode: String? = providers.environmentVariable("RELEASE_CODE").orNull?.ifEmpty { null }
+val keystore: String? = providers.environmentVariable("ANDROID_KEYSTORE").orNull
+val keystorePassword: String? = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").orNull
+
 android {
     namespace = "baduk.katago"
     compileSdk {
@@ -16,13 +22,31 @@ android {
         applicationId = "io.github.enricodelazzari.baduk.katago"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = releaseCode?.toInt() ?: 5
+        versionName = releaseVersion ?: "0.5"
         ndk.abiFilters += "arm64-v8a"
         externalNativeBuild.cmake {
             targets += "katago"
             // Always optimized: a debug engine would be unusable, and would measure nothing.
             arguments += listOf("-DCMAKE_BUILD_TYPE=Release", "-DANDROID_STL=c++_static")
+        }
+    }
+
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = keystorePassword
+                keyAlias = "baduk"
+                keyPassword = keystorePassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Without the real key the app can still be tried, but not updated.
+            signingConfig = signingConfigs.getByName(if (keystore != null) "release" else "debug")
         }
     }
 

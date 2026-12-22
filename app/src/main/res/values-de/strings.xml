@@ -8,4 +8,5 @@
     <string name="tested">Erster Zug, mit Start: %1$.1f s\nZweiter Zug: %2$.1f s</string>
     <string name="download_failed">Download fehlgeschlagen</string>
     <string name="test_failed">KataGo funktioniert nicht</string>
+    <string name="licenses">Lizenzen</string>
 </resources>

@@ -9,4 +9,5 @@
     <string name="tested">First move, with the start: %1$.1f s\nSecond move: %2$.1f s</string>
     <string name="download_failed">Download failed</string>
     <string name="test_failed">KataGo is not working</string>
+    <string name="licenses">Licenses</string>
 </resources>
