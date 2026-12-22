@@ -1,0 +1,11 @@
+<resources>
+    <string name="missing">Per giocare, KataGo ha bisogno delle sue reti neurali.</string>
+    <string name="download">Scarica (%1$d MB)</string>
+    <string name="downloading">Download in corso… %1$d%%</string>
+    <string name="ready">KataGo è pronto. Apri Baduk e tocca “Gioca con l\'AI”.</string>
+    <string name="test">Prova</string>
+    <string name="testing">Sto pensando…</string>
+    <string name="tested">Prima mossa, avvio compreso: %1$.1f s\nSeconda mossa: %2$.1f s</string>
+    <string name="download_failed">Download non riuscito</string>
+    <string name="test_failed">KataGo non funziona</string>
+</resources>

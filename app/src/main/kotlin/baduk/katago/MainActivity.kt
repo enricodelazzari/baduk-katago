@@ -70,6 +70,9 @@ private fun MainScreen(model: MainViewModel) {
         model.times?.let { (first, second) ->
             Text(stringResource(R.string.tested, first.toDouble(DurationUnit.SECONDS), second.toDouble(DurationUnit.SECONDS)))
         }
-        model.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        model.error?.let { error ->
+            Text(stringResource(error.message), color = MaterialTheme.colorScheme.error)
+            error.details?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+        }
     }
 }

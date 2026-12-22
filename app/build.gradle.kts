@@ -16,8 +16,8 @@ android {
         applicationId = "io.github.enricodelazzari.baduk.katago"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3"
+        versionCode = 4
+        versionName = "0.4"
         ndk.abiFilters += "arm64-v8a"
         externalNativeBuild.cmake {
             targets += "katago"
@@ -33,6 +33,9 @@ android {
 
     // Android only runs programs that were installed as native libraries, as separate files.
     packaging.jniLibs.useLegacyPackaging = true
+
+    // Lets the user choose the language in the settings of the phone, from Android 13.
+    androidResources.generateLocaleConfig = true
 
     buildFeatures {
         aidl = true

@@ -1,6 +1,7 @@
 package baduk.katago
 
 import android.app.Application
+import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -13,6 +14,9 @@ import java.io.IOException
 import kotlin.time.Duration
 import kotlin.time.TimeSource
 import kotlin.time.measureTime
+
+/** What went wrong, with the technical [details], which are not translated. */
+class Failure(@param:StringRes val message: Int, val details: String?)
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -31,7 +35,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     /** How long the first two moves took. */
     var times by mutableStateOf<Pair<Duration, Duration>?>(null)
         private set
-    var error by mutableStateOf<String?>(null)
+    var error by mutableStateOf<Failure?>(null)
         private set
 
     fun download() {
@@ -52,7 +56,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
             } catch (e: IOException) {
-                error = e.message
+                error = Failure(R.string.download_failed, e.message)
             } finally {
                 missing = installation.missing()
                 progress = null
@@ -75,7 +79,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
             } catch (e: IOException) {
-                error = e.message
+                error = Failure(R.string.test_failed, e.message)
             } finally {
                 isTesting = false
             }
