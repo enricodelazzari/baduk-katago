@@ -7,26 +7,35 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -35,6 +44,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlin.time.DurationUnit
@@ -49,7 +59,7 @@ class MainActivity : ComponentActivity() {
         // A download could stop if the phone went to sleep.
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
-            MaterialTheme(if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+            AppTheme {
                 Surface(Modifier.fillMaxSize()) {
                     var readingLicenses by rememberSaveable { mutableStateOf(false) }
                     if (readingLicenses) LicensesScreen { readingLicenses = false }
@@ -63,53 +73,103 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun MainScreen(model: MainViewModel, onLicenses: () -> Unit) {
     Column(
-        Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
+        Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
+        Text(
+            stringResource(R.string.app_name),
+            Modifier.padding(top = 8.dp, bottom = 12.dp),
+            style = MaterialTheme.typography.displaySmall,
+        )
         val progress = model.progress
         if (progress != null) {
-            Text(stringResource(R.string.downloading, progress))
-            LinearProgressIndicator({ progress / 100f }, Modifier.fillMaxWidth())
+            Section(stringResource(R.string.downloading, progress)) {
+                LinearProgressIndicator({ progress / 100f }, Modifier.fillMaxWidth())
+            }
         } else if (model.missing.isNotEmpty()) {
-            Text(stringResource(R.string.missing))
-            Button(model::download) {
-                Text(stringResource(R.string.download, model.missing.sumOf { it.megabytes }))
+            Section(stringResource(R.string.missing)) {
+                Button(model::download, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                    Text(stringResource(R.string.download, model.missing.sumOf { it.megabytes }))
+                }
             }
         } else {
-            Text(stringResource(R.string.ready))
-            OutlinedButton(model::test, enabled = !model.isTesting) { Text(stringResource(R.string.test)) }
+            Section(stringResource(R.string.ready)) {
+                WideOutlinedButton(model::test, enabled = !model.isTesting) { Text(stringResource(R.string.test)) }
+                if (model.isTesting) Text(stringResource(R.string.testing))
+                model.times?.let { (first, second) ->
+                    Text(stringResource(R.string.tested, first.toDouble(DurationUnit.SECONDS), second.toDouble(DurationUnit.SECONDS)))
+                }
+            }
             if (model.hasStrong) {
-                Text(stringResource(R.string.strong_ready))
+                Section(stringResource(R.string.strong_ready))
             } else {
-                Text(stringResource(R.string.strong_missing))
-                OutlinedButton(model::downloadStrong) {
-                    Text(stringResource(R.string.download, Network.STRONG.megabytes))
+                Section(stringResource(R.string.strong_missing)) {
+                    WideOutlinedButton(model::downloadStrong) {
+                        Text(stringResource(R.string.download, Network.STRONG.megabytes))
+                    }
                 }
             }
         }
-        if (model.isTesting) Text(stringResource(R.string.testing))
-        model.times?.let { (first, second) ->
-            Text(stringResource(R.string.tested, first.toDouble(DurationUnit.SECONDS), second.toDouble(DurationUnit.SECONDS)))
-        }
         model.error?.let { error ->
-            Text(stringResource(error.message), color = MaterialTheme.colorScheme.error)
+            Text(
+                stringResource(error.message),
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.titleMedium,
+            )
             error.details?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         }
-        TextButton(onLicenses) { Text(stringResource(R.string.licenses)) }
+        TextButton(onLicenses, contentPadding = PaddingValues(0.dp)) { Text(stringResource(R.string.licenses)) }
     }
 }
 
+/** A part of KataGo, with its state and what can be done about it. */
+@Composable
+private fun Section(text: String, content: @Composable ColumnScope.() -> Unit = {}) = Surface(
+    Modifier.fillMaxWidth(),
+    shape = RoundedCornerShape(12.dp),
+    color = MaterialTheme.colorScheme.surfaceContainer,
+) {
+    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(text, style = MaterialTheme.typography.bodyLarge)
+        content()
+    }
+}
+
+@Composable
+private fun WideOutlinedButton(onClick: () -> Unit, enabled: Boolean = true, content: @Composable RowScope.() -> Unit) {
+    val color = MaterialTheme.colorScheme.onSurface
+    OutlinedButton(
+        onClick,
+        Modifier.fillMaxWidth().heightIn(min = 56.dp),
+        enabled,
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = color),
+        border = BorderStroke(2.dp, if (enabled) color else MaterialTheme.colorScheme.outlineVariant),
+        content = content,
+    )
+}
+
 /** The licenses of KataGo, its networks and the libraries, which must come with the app. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LicensesScreen(onClose: () -> Unit) {
     BackHandler(onBack = onClose)
     val assets = LocalContext.current.assets
     // In paragraphs, because a single text this long would be slow to show.
     val paragraphs = remember { assets.open("licenses.txt").bufferedReader().use { it.readText() }.split("\n\n") }
-    LazyColumn(Modifier.safeDrawingPadding().padding(horizontal = 24.dp)) {
-        items(paragraphs) {
-            Text(it, Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.bodySmall)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.licenses)) },
+                navigationIcon = {
+                    IconButton(onClose) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
+                },
+            )
+        },
+    ) { padding ->
+        LazyColumn(Modifier.padding(padding), contentPadding = PaddingValues(horizontal = 16.dp)) {
+            items(paragraphs) {
+                Text(it, Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.bodySmall)
+            }
         }
     }
 }

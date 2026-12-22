@@ -12,4 +12,5 @@
     <string name="licenses">Licenses</string>
     <string name="strong_missing">Optional: a much stronger network, for the deep analysis of finished games. It is slow.</string>
     <string name="strong_ready">The network for the deep analysis is ready.</string>
+    <string name="back">Back</string>
 </resources>

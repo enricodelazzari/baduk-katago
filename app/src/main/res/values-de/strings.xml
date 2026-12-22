@@ -11,4 +11,5 @@
     <string name="licenses">Lizenzen</string>
     <string name="strong_missing">Optional: ein viel stärkeres Netz für die gründliche Analyse beendeter Partien. Es ist langsam.</string>
     <string name="strong_ready">Das Netz für die gründliche Analyse ist bereit.</string>
+    <string name="back">Zurück</string>
 </resources>

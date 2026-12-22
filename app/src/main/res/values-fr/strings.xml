@@ -11,4 +11,5 @@
     <string name="licenses">Licences</string>
     <string name="strong_missing">Facultatif : un réseau bien plus fort, pour l\'analyse approfondie des parties terminées. Il est lent.</string>
     <string name="strong_ready">Le réseau pour l\'analyse approfondie est prêt.</string>
+    <string name="back">Retour</string>
 </resources>

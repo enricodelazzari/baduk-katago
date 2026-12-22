@@ -11,4 +11,5 @@
     <string name="licenses">许可证</string>
     <string name="strong_missing">可选：用于深度分析已结束对局的更强网络，速度较慢。</string>
     <string name="strong_ready">深度分析所用的网络已准备好。</string>
+    <string name="back">返回</string>
 </resources>

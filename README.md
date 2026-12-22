@@ -62,4 +62,4 @@ The app collects nothing. It only connects to KataGo's sites, to download the ne
 
 ## License
 
-[MIT](LICENSE). KataGo, its networks and the libraries have their own licenses, listed in the app.
+[MIT](LICENSE). KataGo, its networks, the libraries and the font have their own licenses, listed in the app.

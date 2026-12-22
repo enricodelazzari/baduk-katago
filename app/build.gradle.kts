@@ -22,8 +22,8 @@ android {
         applicationId = "io.github.enricodelazzari.baduk.katago"
         minSdk = 26
         targetSdk = 36
-        versionCode = releaseCode?.toInt() ?: 7
-        versionName = releaseVersion ?: "0.7"
+        versionCode = releaseCode?.toInt() ?: 8
+        versionName = releaseVersion ?: "0.8"
         ndk.abiFilters += "arm64-v8a"
         externalNativeBuild.cmake {
             targets += "katago"
@@ -65,6 +65,8 @@ android {
         aidl = true
         compose = true
     }
+
+    testOptions.unitTests.isIncludeAndroidResources = true
 }
 
 dependencies {
@@ -72,5 +74,9 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.activity.compose)
 
+    debugImplementation(libs.compose.ui.test.manifest)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }

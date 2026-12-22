@@ -11,4 +11,5 @@
     <string name="licenses">Licenze</string>
     <string name="strong_missing">Facoltativa: una rete molto più forte, per l\'analisi approfondita delle partite finite. È lenta.</string>
     <string name="strong_ready">La rete per l\'analisi approfondita è pronta.</string>
+    <string name="back">Indietro</string>
 </resources>
