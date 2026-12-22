@@ -73,6 +73,9 @@ class EngineTest {
                 // The analysis changes the settings, and every move must set them again.
                 val analysis = it.analyze("$position\nkata-search_analyze W 100000 maxmoves 1 rootInfo true")
                 assertTrue(analysis, analysis.startsWith("info move ") && "rootInfo visits 5" in analysis)
+                // Baduk may ask for a longer look, which must not last.
+                val longer = it.analyze("kata-set-param maxVisits 150\n$position\nkata-search_analyze W 100000 maxmoves 1 rootInfo true")
+                assertTrue(longer, "rootInfo visits 15" in longer)
             }
         }
     }
