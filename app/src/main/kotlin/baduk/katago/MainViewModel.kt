@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONException
 import java.io.IOException
 import kotlin.time.Duration
 import kotlin.time.TimeSource
@@ -18,7 +19,10 @@ import kotlin.time.measureTime
 /** What went wrong, with the technical [details], which are not translated. */
 class Failure(@param:StringRes val message: Int, val details: String?)
 
-class MainViewModel(application: Application) : AndroidViewModel(application) {
+class MainViewModel @JvmOverloads constructor(
+    application: Application,
+    private val latestRelease: String = KATAGO_LATEST_RELEASE,
+) : AndroidViewModel(application) {
 
     private val installation = Installation(application)
 
@@ -26,8 +30,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     var missing by mutableStateOf(installation.missing())
         private set
 
+    var installed by mutableStateOf(installation.installed())
+        private set
+
     /** Whether the network for the deep analysis is there too. */
-    var hasStrong by mutableStateOf(installation.has(Network.STRONG))
+    val hasStrong: Boolean get() = Network.STRONG in installed
+
+    /** The version of this app. */
+    val version: String = application.packageManager.getPackageInfo(application.packageName, 0).versionName.orEmpty()
+
+    var isChecking by mutableStateOf(false)
+        private set
+
+    /** The latest version of KataGo, once checked. */
+    var latest by mutableStateOf<String?>(null)
         private set
 
     /** The percentage of the download, or null when there is none. */
@@ -66,9 +82,39 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             } catch (e: IOException) {
                 error = Failure(R.string.download_failed, e.message)
             } finally {
-                missing = installation.missing()
-                hasStrong = installation.has(Network.STRONG)
+                refresh()
                 progress = null
+            }
+        }
+    }
+
+    /** Not during a test, which needs the networks. */
+    fun delete(network: Network) {
+        if (progress != null || isTesting) return
+        installation.delete(network)
+        times = null
+        refresh()
+    }
+
+    private fun refresh() {
+        missing = installation.missing()
+        installed = installation.installed()
+    }
+
+    fun checkForUpdates() {
+        if (isChecking) return
+        isChecking = true
+        error = null
+        latest = null
+        viewModelScope.launch {
+            try {
+                latest = withContext(Dispatchers.IO) { findLatestKataGo(latestRelease) }
+            } catch (e: IOException) {
+                error = Failure(R.string.check_failed, e.message)
+            } catch (e: JSONException) {
+                error = Failure(R.string.check_failed, e.message)
+            } finally {
+                isChecking = false
             }
         }
     }

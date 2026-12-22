@@ -10,6 +10,20 @@
     <string name="test_failed">KataGo가 작동하지 않습니다</string>
     <string name="licenses">라이선스</string>
     <string name="strong_missing">선택 사항: 끝난 대국을 깊이 분석하기 위한 훨씬 강한 신경망입니다. 시간이 오래 걸립니다.</string>
-    <string name="strong_ready">깊은 분석용 신경망이 준비되었습니다.</string>
     <string name="back">뒤로</string>
+    <string name="networks">신경망</string>
+    <string name="network_normal">형세를 평가합니다</string>
+    <string name="network_human">모든 기력의 사람처럼 둡니다</string>
+    <string name="network_strong">깊은 분석</string>
+    <string name="network_size">%1$s · %2$d MB</string>
+    <string name="delete">삭제</string>
+    <string name="cancel">취소</string>
+    <string name="delete_network">%1$s을(를) 삭제할까요?</string>
+    <string name="delete_needed">다시 다운로드할 때까지 KataGo가 작동하지 않습니다.</string>
+    <string name="delete_strong">다시 다운로드할 때까지 깊은 분석을 사용할 수 없습니다.</string>
+    <string name="versions">버전</string>
+    <string name="check">업데이트 확인</string>
+    <string name="up_to_date">KataGo가 최신 버전입니다.</string>
+    <string name="newer">KataGo %1$s이(가) 나왔습니다. 사용하려면 이 앱도 새 버전이 필요합니다.</string>
+    <string name="check_failed">업데이트를 확인하지 못했습니다</string>
 </resources>

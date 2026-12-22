@@ -6,9 +6,17 @@ import java.net.URL
 import java.security.MessageDigest
 
 /** The networks KataGo needs, always downloaded from its own sites. */
-enum class Network(val url: String, val megabytes: Int, val sha256: String, val isOptional: Boolean = false) {
+enum class Network(
+    /** The short form of its name. */
+    val label: String,
+    val url: String,
+    val megabytes: Int,
+    val sha256: String,
+    val isOptional: Boolean = false,
+) {
     /** Judges the position. Old and small, but still stronger than nearly every player. */
     NORMAL(
+        "g170e-b10c128",
         "https://raw.githubusercontent.com/lightvector/KataGo/v1.19.0/cpp/tests/models/" +
             "g170e-b10c128-s1141046784-d204142634.bin.gz",
         megabytes = 11,
@@ -17,6 +25,7 @@ enum class Network(val url: String, val megabytes: Int, val sha256: String, val 
 
     /** Plays like people of any level. */
     HUMAN(
+        "b18c384nbt-humanv0",
         "https://github.com/lightvector/KataGo/releases/download/v1.15.0/b18c384nbt-humanv0.bin.gz",
         megabytes = 99,
         sha256 = "637746e44f0efe00ad1245a50aa9bbf0716efe364c43965ead97bd6835d84ab5",
@@ -24,6 +33,7 @@ enum class Network(val url: String, val megabytes: Int, val sha256: String, val 
 
     /** Judges the position much better, but too slowly to play: only for the deep analysis. */
     STRONG(
+        "kata1-tf2-b10c384",
         "https://media.katagotraining.org/uploaded/networks/models/kata1/kata1-tf2-b10c384-s2941M-d5872M.bin.gz",
         megabytes = 38,
         sha256 = "8015d49bdf45854c94e5f9e22b2b70e8738d3e56a6edca730e5b82509998a5b5",

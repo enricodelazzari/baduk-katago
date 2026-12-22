@@ -11,6 +11,20 @@
     <string name="test_failed">KataGo is not working</string>
     <string name="licenses">Licenses</string>
     <string name="strong_missing">Optional: a much stronger network, for the deep analysis of finished games. It is slow.</string>
-    <string name="strong_ready">The network for the deep analysis is ready.</string>
     <string name="back">Back</string>
+    <string name="networks">Neural networks</string>
+    <string name="network_normal">Judges the positions</string>
+    <string name="network_human">Plays like people of any level</string>
+    <string name="network_strong">Deep analysis</string>
+    <string name="network_size">%1$s · %2$d MB</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_network">Delete %1$s?</string>
+    <string name="delete_needed">KataGo will not work until you download it again.</string>
+    <string name="delete_strong">The deep analysis will not be available until you download it again.</string>
+    <string name="versions">Versions</string>
+    <string name="check">Check for updates</string>
+    <string name="up_to_date">KataGo is up to date.</string>
+    <string name="newer">KataGo %1$s is out. To get it, this app needs a new version too.</string>
+    <string name="check_failed">Could not check for updates</string>
 </resources>

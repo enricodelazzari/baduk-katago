@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,6 +25,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +45,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -74,7 +77,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun MainScreen(model: MainViewModel, onLicenses: () -> Unit) {
+fun MainScreen(model: MainViewModel, onLicenses: () -> Unit) {
     Column(
         Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -103,14 +106,25 @@ private fun MainScreen(model: MainViewModel, onLicenses: () -> Unit) {
                     Text(stringResource(R.string.tested, first.toDouble(DurationUnit.SECONDS), second.toDouble(DurationUnit.SECONDS)))
                 }
             }
-            if (model.hasStrong) {
-                Section(stringResource(R.string.strong_ready))
-            } else {
+            if (!model.hasStrong) {
                 Section(stringResource(R.string.strong_missing)) {
                     WideOutlinedButton(model::downloadStrong) {
                         Text(stringResource(R.string.download, Network.STRONG.megabytes))
                     }
                 }
+            }
+        }
+        if (progress == null && model.installed.isNotEmpty()) Networks(model)
+        Section(stringResource(R.string.versions)) {
+            Text("Baduk KataGo ${model.version}\nKataGo $KATAGO_VERSION")
+            WideOutlinedButton(model::checkForUpdates, enabled = !model.isChecking) {
+                Text(stringResource(R.string.check))
+            }
+            model.latest?.let {
+                Text(
+                    if (isNewer(it, KATAGO_VERSION)) stringResource(R.string.newer, it)
+                    else stringResource(R.string.up_to_date),
+                )
             }
         }
         model.error?.let { error ->
@@ -125,9 +139,50 @@ private fun MainScreen(model: MainViewModel, onLicenses: () -> Unit) {
     }
 }
 
+/** The networks on the phone, which can be deleted one by one. */
+@Composable
+private fun Networks(model: MainViewModel) {
+    var toDelete by rememberSaveable { mutableStateOf<Network?>(null) }
+    Section(stringResource(R.string.networks)) {
+        for (network in model.installed) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(network.label, style = MaterialTheme.typography.titleMedium)
+                    val use = when (network) {
+                        Network.NORMAL -> R.string.network_normal
+                        Network.HUMAN -> R.string.network_human
+                        Network.STRONG -> R.string.network_strong
+                    }
+                    Text(
+                        stringResource(R.string.network_size, stringResource(use), network.megabytes),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                IconButton({ toDelete = network }, enabled = !model.isTesting) {
+                    Icon(painterResource(R.drawable.ic_delete), stringResource(R.string.delete))
+                }
+            }
+        }
+    }
+    toDelete?.let { network ->
+        AlertDialog(
+            onDismissRequest = { toDelete = null },
+            title = { Text(stringResource(R.string.delete_network, network.label)) },
+            text = {
+                Text(stringResource(if (network.isOptional) R.string.delete_strong else R.string.delete_needed))
+            },
+            confirmButton = {
+                TextButton({ model.delete(network); toDelete = null }) { Text(stringResource(R.string.delete)) }
+            },
+            dismissButton = { TextButton({ toDelete = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+}
+
 /** A part of KataGo, with its state and what can be done about it. */
 @Composable
-private fun Section(text: String, content: @Composable ColumnScope.() -> Unit = {}) = Surface(
+private fun Section(text: String, content: @Composable ColumnScope.() -> Unit) = Surface(
     Modifier.fillMaxWidth(),
     shape = RoundedCornerShape(12.dp),
     color = MaterialTheme.colorScheme.surfaceContainer,

@@ -10,6 +10,20 @@
     <string name="test_failed">KataGo no funciona</string>
     <string name="licenses">Licencias</string>
     <string name="strong_missing">Opcional: una red mucho más fuerte, para el análisis profundo de partidas terminadas. Es lenta.</string>
-    <string name="strong_ready">La red para el análisis profundo está lista.</string>
     <string name="back">Atrás</string>
+    <string name="networks">Redes neuronales</string>
+    <string name="network_normal">Evalúa las posiciones</string>
+    <string name="network_human">Juega como personas de cualquier nivel</string>
+    <string name="network_strong">Análisis profundo</string>
+    <string name="network_size">%1$s · %2$d MB</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete_network">¿Eliminar %1$s?</string>
+    <string name="delete_needed">KataGo no funcionará hasta que la descargues de nuevo.</string>
+    <string name="delete_strong">El análisis profundo no estará disponible hasta que la descargues de nuevo.</string>
+    <string name="versions">Versiones</string>
+    <string name="check">Buscar actualizaciones</string>
+    <string name="up_to_date">KataGo está actualizado.</string>
+    <string name="newer">Ha salido KataGo %1$s. Para tenerlo hace falta también una nueva versión de esta aplicación.</string>
+    <string name="check_failed">No se pudieron buscar actualizaciones</string>
 </resources>

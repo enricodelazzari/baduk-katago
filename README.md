@@ -35,7 +35,9 @@ You need JDK 21 and the Android SDK, with platform 37.2, NDK 29.0.14206865 and C
 ./gradlew :app:installDebug         # install on the connected phone
 ```
 
-To update KataGo, change its version and hash in `engine/CMakeLists.txt`.
+To update KataGo, change its version and hash in `engine/CMakeLists.txt`, and its version in
+`Versions.kt`. The app tells its users when KataGo has a newer release, but cannot install it: Android
+only runs programs that come with an app.
 
 One test plays with the real KataGo. It needs a KataGo program for the computer and a folder with
 the two networks, and is skipped without them:
@@ -58,7 +60,8 @@ engines signed by others. Without the secrets the APK is marked `-test`, and Bad
 
 ## Privacy
 
-The app collects nothing. It only connects to KataGo's sites, to download the networks when asked.
+The app collects nothing. It only connects when asked: to KataGo's sites, to download the networks,
+and to GitHub, to look for a new version of KataGo.
 
 ## License
 

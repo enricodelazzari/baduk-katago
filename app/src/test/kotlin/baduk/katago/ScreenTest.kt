@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -14,6 +15,8 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -86,6 +89,28 @@ class ScreenTest {
         launch(*Network.entries.toTypedArray())
         rule.onNodeWithText("Download", substring = true).assertDoesNotExist()
         screenshot("complete-dark-german")
+    }
+
+    @Test
+    fun deletesOneNetworkAtATime() {
+        launch(*Network.entries.toTypedArray())
+        rule.onAllNodesWithContentDescription("Delete")[2].performScrollTo().performClick()
+        rule.onNodeWithText("Delete kata1-tf2-b10c384?").assertIsDisplayed()
+        rule.onNodeWithText("Cancel").performClick()
+        assertTrue(installation.has(Network.STRONG))
+        screenshot("networks")
+
+        rule.onAllNodesWithContentDescription("Delete")[2].performClick()
+        rule.onNodeWithText("Delete").performClick()
+        assertEquals(listOf(Network.NORMAL, Network.HUMAN), installation.installed())
+        rule.onNodeWithText("Download (38 MB)").assertExists()
+
+        // Without one of the others KataGo cannot play, and only that one has to be downloaded.
+        rule.onAllNodesWithContentDescription("Delete")[1].performScrollTo().performClick()
+        rule.onNodeWithText("KataGo will not work until you download it again.").assertIsDisplayed()
+        rule.onNodeWithText("Delete").performClick()
+        rule.onNodeWithText("Download (99 MB)").assertExists()
+        rule.onNodeWithText("Try it").assertDoesNotExist()
     }
 
     @Test

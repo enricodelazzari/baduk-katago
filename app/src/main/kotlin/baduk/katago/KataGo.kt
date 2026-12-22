@@ -24,6 +24,13 @@ class Installation(private val context: Context) {
         networks.listFiles().orEmpty().filter { it.name !in wanted }.forEach(File::delete)
     }
 
+    /** The networks on the phone. */
+    fun installed(): List<Network> = Network.entries.filter(::has)
+
+    fun delete(network: Network) {
+        file(network).delete()
+    }
+
     /** Starts KataGo to play or, if [isDeep], for the deep analysis. */
     fun start(isDeep: Boolean = false): Engine {
         val network = if (isDeep) Network.STRONG else Network.NORMAL

@@ -10,6 +10,20 @@
     <string name="test_failed">KataGo无法运行</string>
     <string name="licenses">许可证</string>
     <string name="strong_missing">可选：用于深度分析已结束对局的更强网络，速度较慢。</string>
-    <string name="strong_ready">深度分析所用的网络已准备好。</string>
     <string name="back">返回</string>
+    <string name="networks">神经网络</string>
+    <string name="network_normal">评估局面</string>
+    <string name="network_human">模仿各种水平的棋手</string>
+    <string name="network_strong">深度分析</string>
+    <string name="network_size">%1$s · %2$d MB</string>
+    <string name="delete">删除</string>
+    <string name="cancel">取消</string>
+    <string name="delete_network">删除%1$s？</string>
+    <string name="delete_needed">重新下载之前，KataGo将无法使用。</string>
+    <string name="delete_strong">重新下载之前，无法使用深度分析。</string>
+    <string name="versions">版本</string>
+    <string name="check">检查更新</string>
+    <string name="up_to_date">KataGo已是最新版本。</string>
+    <string name="newer">KataGo %1$s已发布。要使用它，本应用也需要新版本。</string>
+    <string name="check_failed">无法检查更新</string>
 </resources>
