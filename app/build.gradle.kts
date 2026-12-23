@@ -22,8 +22,8 @@ android {
         applicationId = "io.github.enricodelazzari.baduk.katago"
         minSdk = 26
         targetSdk = 36
-        versionCode = releaseCode?.toInt() ?: 10
-        versionName = releaseVersion ?: "0.10"
+        versionCode = releaseCode?.toInt() ?: 11
+        versionName = releaseVersion ?: "0.11"
         ndk.abiFilters += "arm64-v8a"
         externalNativeBuild.cmake {
             targets += "katago"
