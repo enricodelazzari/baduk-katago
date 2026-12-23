@@ -2,10 +2,13 @@
     <string name="missing">対局するには、KataGoのニューラルネットワークが必要です。</string>
     <string name="download">ダウンロード（%1$d MB）</string>
     <string name="downloading">ダウンロード中… %1$d%%</string>
-    <string name="ready">KataGoの準備ができました。Badukを開いて「AIと対局」をタップしてください。</string>
+    <string name="ready">KataGoの準備ができました</string>
+    <string name="ready_details">Badukを開いて「AIと対局」をタップしてください。</string>
     <string name="test">試してみる</string>
     <string name="testing">考えています…</string>
-    <string name="tested">1手目（起動を含む）：%1$.1f秒\n2手目：%2$.1f秒</string>
+    <string name="test_first">1手目（起動を含む）</string>
+    <string name="test_second">2手目</string>
+    <string name="seconds">%1$.1f秒</string>
     <string name="download_failed">ダウンロードに失敗しました</string>
     <string name="test_failed">KataGoが動作していません</string>
     <string name="licenses">ライセンス</string>

@@ -2,10 +2,13 @@
     <string name="missing">Pour jouer, KataGo a besoin de ses réseaux de neurones.</string>
     <string name="download">Télécharger (%1$d Mo)</string>
     <string name="downloading">Téléchargement… %1$d %%</string>
-    <string name="ready">KataGo est prêt. Ouvrez Baduk et touchez « Jouer contre l\'IA ».</string>
+    <string name="ready">KataGo est prêt</string>
+    <string name="ready_details">Ouvrez Baduk et touchez « Jouer contre l\'IA ».</string>
     <string name="test">Essayer</string>
     <string name="testing">Réflexion…</string>
-    <string name="tested">Premier coup, démarrage compris : %1$.1f s\nDeuxième coup : %2$.1f s</string>
+    <string name="test_first">Premier coup, démarrage compris</string>
+    <string name="test_second">Deuxième coup</string>
+    <string name="seconds">%1$.1f s</string>
     <string name="download_failed">Échec du téléchargement</string>
     <string name="test_failed">KataGo ne fonctionne pas</string>
     <string name="licenses">Licences</string>

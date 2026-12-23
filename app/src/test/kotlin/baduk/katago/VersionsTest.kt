@@ -46,7 +46,7 @@ class VersionsTest {
         val release = temporary.newFile()
         val model = MainViewModel(ApplicationProvider.getApplicationContext<Application>(), release.toURI().toString())
         rule.setContent { AppTheme { MainScreen(model) {} } }
-        rule.onNodeWithText("KataGo $KATAGO_VERSION", substring = true).assertExists()
+        rule.onNodeWithText(KATAGO_VERSION).assertExists()
 
         fun check(content: String, answer: String) {
             release.writeText(content)

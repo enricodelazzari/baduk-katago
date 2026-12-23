@@ -7,6 +7,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -72,15 +73,26 @@ class ScreenTest {
         rule.onNodeWithText("MIT License").assertIsDisplayed()
         screenshot("licenses")
         rule.onNodeWithContentDescription("Back").performClick()
-        rule.onNodeWithText("Baduk KataGo").assertIsDisplayed()
+        rule.onNodeWithText("KataGo needs its neural networks to play.").assertIsDisplayed()
     }
 
     @Test
     fun offersTheStrongNetworkWhenReady() {
         launch(Network.NORMAL, Network.HUMAN)
         rule.onNodeWithText("Try it").assertIsDisplayed()
+        rule.onNodeWithText("KataGo is ready").assertIsDisplayed()
         rule.onNodeWithText("Download (${Network.STRONG.megabytes} MB)").assertIsDisplayed()
         screenshot("ready")
+    }
+
+    @Test
+    fun tellsHowTheTestWent() {
+        launch(Network.NORMAL, Network.HUMAN)
+        // There is no KataGo for this computer.
+        rule.onNodeWithText("Try it").performClick()
+        rule.waitUntil(5_000) { rule.onAllNodesWithText("KataGo is not working").fetchSemanticsNodes().isNotEmpty() }
+        rule.onNodeWithText("KataGo is ready").assertDoesNotExist()
+        screenshot("test-failed")
     }
 
     @Test
@@ -100,7 +112,7 @@ class ScreenTest {
         assertTrue(installation.has(Network.STRONG))
         screenshot("networks")
 
-        rule.onAllNodesWithContentDescription("Delete")[2].performClick()
+        rule.onAllNodesWithContentDescription("Delete")[2].performScrollTo().performClick()
         rule.onNodeWithText("Delete").performClick()
         assertEquals(listOf(Network.NORMAL, Network.HUMAN), installation.installed())
         rule.onNodeWithText("Download (38 MB)").assertExists()

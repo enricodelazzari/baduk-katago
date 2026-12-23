@@ -3,10 +3,13 @@
     <string name="missing">KataGo needs its neural networks to play.</string>
     <string name="download">Download (%1$d MB)</string>
     <string name="downloading">Downloading… %1$d%%</string>
-    <string name="ready">KataGo is ready. Open Baduk and tap “Play the AI”.</string>
+    <string name="ready">KataGo is ready</string>
+    <string name="ready_details">Open Baduk and tap “Play the AI”.</string>
     <string name="test">Try it</string>
     <string name="testing">Thinking…</string>
-    <string name="tested">First move, with the start: %1$.1f s\nSecond move: %2$.1f s</string>
+    <string name="test_first">First move, with the start</string>
+    <string name="test_second">Second move</string>
+    <string name="seconds">%1$.1f s</string>
     <string name="download_failed">Download failed</string>
     <string name="test_failed">KataGo is not working</string>
     <string name="licenses">Licenses</string>

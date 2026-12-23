@@ -2,10 +2,13 @@
     <string name="missing">KataGo需要神经网络才能对局。</string>
     <string name="download">下载（%1$d MB）</string>
     <string name="downloading">正在下载… %1$d%%</string>
-    <string name="ready">KataGo已就绪。请打开Baduk，然后点击“与AI对局”。</string>
+    <string name="ready">KataGo已就绪</string>
+    <string name="ready_details">请打开Baduk，然后点击“与AI对局”。</string>
     <string name="test">试一试</string>
     <string name="testing">正在思考…</string>
-    <string name="tested">第一手（含启动）：%1$.1f秒\n第二手：%2$.1f秒</string>
+    <string name="test_first">第一手（含启动）</string>
+    <string name="test_second">第二手</string>
+    <string name="seconds">%1$.1f秒</string>
     <string name="download_failed">下载失败</string>
     <string name="test_failed">KataGo无法运行</string>
     <string name="licenses">许可证</string>

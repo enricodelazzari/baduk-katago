@@ -16,7 +16,8 @@ import androidx.compose.ui.unit.sp
 // The look of Baduk: keep it the same as its Theme.kt.
 
 private val BlackStone = Color(0xFF15171A)
-private val Vermilion = Color(0xFFB8321A)
+val Vermilion = Color(0xFFB8321A)
+val Green = Color(0xFF16803A)
 
 private val Light = lightColorScheme(
     primary = BlackStone,
