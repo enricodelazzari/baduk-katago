@@ -4,8 +4,6 @@ plugins {
 }
 
 // The release workflow sets these; see README.md.
-val releaseVersion: String? = providers.environmentVariable("RELEASE_VERSION").orNull?.ifEmpty { null }
-val releaseCode: String? = providers.environmentVariable("RELEASE_CODE").orNull?.ifEmpty { null }
 val keystore: String? = providers.environmentVariable("ANDROID_KEYSTORE").orNull
 val keystorePassword: String? = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").orNull
 
@@ -22,8 +20,8 @@ android {
         applicationId = "io.github.enricodelazzari.baduk.katago"
         minSdk = 26
         targetSdk = 36
-        versionCode = releaseCode?.toInt() ?: 12
-        versionName = releaseVersion ?: "0.12"
+        versionCode = 12
+        versionName = "0.12"
         ndk.abiFilters += "arm64-v8a"
         externalNativeBuild.cmake {
             targets += "katago"

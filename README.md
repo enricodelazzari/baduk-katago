@@ -50,13 +50,15 @@ With `DOWNLOAD_NETWORKS=1` the tests also download the networks and check them.
 
 ## Releasing
 
-Every push is tested and built by GitHub Actions. A tag such as `v0.5.0`, pushed or created from the
-GitHub website under Releases > Draft a new release, is also published as a GitHub release, and
-Baduk offers it to its users.
+Every push is tested and built by GitHub Actions. To publish a version, write it in
+`app/build.gradle.kts`, with a `versionCode` greater than the last one, and push to `main` a commit called
+`Release` and the version, such as `Release 0.12`: GitHub Actions creates the tag and the release, and
+Baduk offers it to its users. A tag pushed
+by hand works too.
 
 The repository needs the same secrets as
 [Baduk](https://github.com/enricodelazzari/baduk-client#releasing), with the same key: Baduk ignores
-engines signed by others. Without the secrets the APK is marked `-test`, and Baduk does not offer it.
+engines signed by others. Without them nothing is published.
 
 ## Privacy
 
