@@ -1,7 +1,8 @@
 # Baduk KataGo
 
-> [!WARNING]
-> This app is still in development and is not ready for use.
+> [!IMPORTANT]
+> This app is no longer needed: since version 0.108 [Baduk](https://github.com/enricodelazzari/baduk-client/releases/latest)
+> has KataGo inside. Remove Baduk KataGo, then download the networks again from Baduk. There will be no new versions.
 
 The plugin that lets [Baduk](https://github.com/enricodelazzari/baduk-client) play against
 [KataGo](https://github.com/lightvector/KataGo), on the phone and without a connection. It imitates
